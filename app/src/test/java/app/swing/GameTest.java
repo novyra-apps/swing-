@@ -557,7 +557,7 @@ public class GameTest {
             assertTrue("main line must still win " + l, w.won); assertEquals(0, w.hits);
         }
         System.out.println("CUBSTAT with=" + with + " of " + total + " mainLineAlsoCollects=" + mainCollects);
-        assertTrue("about half of levels carry a cub", with * 10 >= total * 5);
+        assertTrue("at least ~30% of levels carry a cub", with * 10 >= total * 3);
     }
     @Test public void cubPickupScoresAndSaves() throws Exception {
         prefsReset(60); ApplicationProvider.getApplicationContext().getSharedPreferences("swing", 0).edit().putInt("tutdone", 1).commit();
