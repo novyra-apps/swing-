@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.swing'
+    compileSdk 36
+    defaultConfig { applicationId 'app.swing.game.exp'; minSdk 24; targetSdk 36; versionCode 10; versionName '1.13.0-exp10' }
+    def ks = new File(System.getProperty('user.home') + '/android/swing.jks')
+    def kp = new File(System.getProperty('user.home') + '/android/swing.pass')
+    signingConfigs { release {
+        if (ks.exists() && kp.exists()) {
+            storeFile ks
+            storePassword kp.text.trim()
+            keyAlias 'k'
+            keyPassword kp.text.trim()
+        }
+    } }
+    buildTypes { release { if (ks.exists() && kp.exists()) signingConfig signingConfigs.release; minifyEnabled false } }
+    testOptions { unitTests { includeAndroidResources = true
+        all { maxHeapSize = '600m' } } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+  implementation 'com.google.android.gms:play-services-ads:23.6.0'
+  testImplementation 'junit:junit:4.13.2'
+  testImplementation 'org.robolectric:robolectric:4.16'
+  testImplementation 'androidx.test:core:1.5.0'
+}
