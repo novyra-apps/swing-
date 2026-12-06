@@ -222,8 +222,8 @@ public class GameTest {
     @Test public void scorePenaltyAndClamp() {
         GameView v = view(); v.startLevel(40); v.score = 500; v.w.started = true; v.w.vx = 0; v.w.vy = 0; World.Flyer f = put(v.w, 0); f.amp = 0;
         v.update(1f / 30); assertEquals(200, v.score); assertEquals(1, v.w.hits); assertEquals(0, v.combo);
-        v.w.hits = 1; v.w.hitSeq = 1; v.w.invuln = 0; v.w.vy = 0; v.w.vx = 0; f.x = v.w.px; f.amp = 0; f.y = v.w.py; f.y0 = v.w.py; v.update(1f / 30); assertEquals(0, v.score); assertEquals(2, v.w.hits); assertEquals(GameView.PLAY, v.state);
-        v.w.hits = 2; v.w.hitSeq = 2; v.w.invuln = 0; v.w.vy = 0; v.w.vx = 0; f.x = v.w.px; f.amp = 0; f.y = v.w.py; f.y0 = v.w.py; v.update(1f / 30); assertEquals(0, v.score); assertEquals(GameView.END, v.state); assertFalse(v.won());
+        v.w.hits = 1; v.w.hitSeq = 1; v.w.invuln = 0; v.hitstopT = 0; v.w.vy = 0; v.w.vx = 0; f.x = v.w.px; f.amp = 0; f.y = v.w.py; f.y0 = v.w.py; v.update(1f / 30); assertEquals(0, v.score); assertEquals(2, v.w.hits); assertEquals(GameView.PLAY, v.state);
+        v.w.hits = 2; v.w.hitSeq = 2; v.w.invuln = 0; v.hitstopT = 0; v.w.vy = 0; v.w.vx = 0; f.x = v.w.px; f.amp = 0; f.y = v.w.py; f.y0 = v.w.py; v.update(1f / 30); assertEquals(0, v.score); assertEquals(GameView.END, v.state); assertFalse(v.won());
     }
     @Test public void baseLayoutsUnchanged() {
         for (int l = 1; l <= 60; l++) { World a = World.make(l), b = World.make(l); assertEquals(a.stars.size(), b.stars.size()); assertEquals(a.endX, b.endX, 0f); assertEquals(a.flyers.size(), b.flyers.size()); }
